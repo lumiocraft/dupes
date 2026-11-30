@@ -1,5 +1,7 @@
 # Lumio Dupes
 
+[![CI](https://github.com/lumiocraft/lumio-dupes/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-dupes/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-dupes)](https://github.com/lumiocraft/lumio-dupes/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Find duplicate files without risking your data. One small program, no install, no network, no dependencies. Windows, macOS and Linux. Free and open source (MIT).
 
 ```
@@ -55,3 +57,14 @@ Go 1.26.6 or newer. `go test ./... && go build .` Pure Go, no cgo.
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+## Verify your download
+
+Each release includes `SHA256SUMS.txt`. Check your ZIP before running it:
+
+```
+# Linux / macOS
+sha256sum -c SHA256SUMS.txt --ignore-missing
+# Windows PowerShell
+Get-FileHash .\<zip-name>.zip -Algorithm SHA256
+```

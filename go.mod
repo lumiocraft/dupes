@@ -1,3 +1,3 @@
-module github.com/botyoiu852/lumio-dupes
+module github.com/lumiocraft/lumio-dupes
 
 go 1.26.6

@@ -1,2 +1,49 @@
-# lumio-dupes
-Find duplicate files safely. Report-only by default, never deletes. Windows, macOS, Linux. Pure Go, MIT.
+# Lumio Dupes
+
+Find duplicate files without risking your data. One small program, no install, no network, no dependencies. Windows, macOS and Linux. Free and open source (MIT).
+
+```
+lumio-dupes ~/Downloads ~/Pictures
+#1  4.2 MB each, 3 copies
+    /home/me/Downloads/trip.jpg
+    /home/me/Pictures/trip (1).jpg
+    /home/me/Pictures/old/trip.jpg
+1 groups, 8.4 MB could be freed. 0 paths skipped (unreadable).
+```
+
+## Why this exists
+
+Popular duplicate finders (fdupes, czkawka, dupeGuru) are loved because they are fast and exact, and criticised when they are risky or heavy to set up. Lumio Dupes keeps the useful core and makes the safe path the default:
+
+- **Report only by default.** Nothing is changed unless you pass `--move-to`.
+- **No delete.** `--move-to DIR` moves extra copies into a folder you can review, after a byte-for-byte re-check, and never overwrites. The first file in each group stays.
+- **`--dry-run`** shows what would move.
+- **Exact.** Files are matched by size, then a hash of the first 64 KiB, then a full SHA-256, so same-size files that differ are never grouped.
+- **Symlinks are never followed;** unreadable files are listed as skipped, not hidden.
+
+## Use it
+
+```
+lumio-dupes [flags] [folder ...]       # default: current folder
+  --min-size N        ignore files smaller than N bytes
+  --skip-hidden       skip dot files and folders
+  --exclude GLOB      skip matching names, repeatable (e.g. --exclude '*.tmp')
+  --format text|json|csv
+  --move-to DIR       move extra copies into DIR (never deletes)
+  --dry-run           with --move-to: only show
+  --version
+```
+
+## Honest limits
+
+- It finds identical files, not similar images or songs.
+- `--move-to` uses a rename, so DIR must be on the same drive; otherwise that file is skipped with a message.
+- Tested by unit tests on Linux, Windows and macOS CI (same-size-different files, same-head-different-tail, empty files, hidden, exclude, symlink, byte re-check). Not tested on network drives or with millions of files.
+
+## Build it yourself
+
+Go 1.26.6 or newer. `go test ./... && go build .` Pure Go, no cgo.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

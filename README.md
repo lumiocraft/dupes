@@ -11,6 +11,14 @@ lumio-dupes ~/Downloads ~/Pictures
 1 groups, 8.4 MB could be freed. 0 paths skipped (unreadable).
 ```
 
+## Real output
+
+Scan, preview and move, run on a sample folder with three sets of duplicates and one same-size file that is not a duplicate (it is correctly left alone):
+
+![Scan and dry run](assets/scan.png)
+
+![Move to a review folder](assets/move.png)
+
 ## Why this exists
 
 Popular duplicate finders (fdupes, czkawka, dupeGuru) are loved because they are fast and exact, and criticised when they are risky or heavy to set up. Lumio Dupes keeps the useful core and makes the safe path the default:

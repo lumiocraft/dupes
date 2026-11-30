@@ -26,7 +26,7 @@ Scan, preview and move, run on a sample folder with three sets of duplicates and
 Popular duplicate finders (fdupes, czkawka, dupeGuru) are loved because they are fast and exact, and criticised when they are risky or heavy to set up. Lumio Dupes keeps the useful core and makes the safe path the default:
 
 - **Report only by default.** Nothing is changed unless you pass `--move-to`.
-- **No delete.** `--move-to DIR` moves extra copies into a folder you can review, after a byte-for-byte re-check, and never overwrites. The first file in each group stays.
+- **No delete.** `--move-to DIR` moves extra copies into a folder you can review, after a byte-for-byte re-check, and never overwrites. The copy that stays is the first path in plain alphabetical (byte) order, so you can predict it, and `--dry-run` shows it.
 - **`--dry-run`** shows what would move.
 - **Exact.** Files are matched by size, then a hash of the first 64 KiB, then a full SHA-256, so same-size files that differ are never grouped.
 - **Symlinks are never followed;** unreadable files are listed as skipped, not hidden.
@@ -47,6 +47,7 @@ lumio-dupes [flags] [folder ...]       # default: current folder
 ## Honest limits
 
 - It finds identical files, not similar images or songs.
+- Put the review folder (`--move-to DIR`) outside the folders you scan. Inside, the next scan sees the moved files as duplicates again, and a moved copy can sort ahead of the original and become the one that stays.
 - `--move-to` uses a rename, so DIR must be on the same drive; otherwise that file is skipped with a message.
 - Tested by unit tests on Linux, Windows and macOS CI (same-size-different files, same-head-different-tail, empty files, hidden, exclude, symlink, byte re-check). Not tested on network drives or with millions of files.
 

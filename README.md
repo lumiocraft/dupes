@@ -1,6 +1,6 @@
 # Lumio Dupes
 
-[![CI](https://github.com/lumiocraft/lumio-dupes/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-dupes/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-dupes)](https://github.com/lumiocraft/lumio-dupes/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/lumiocraft/lumio-dupes/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-dupes/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-dupes?color=555555)](https://github.com/lumiocraft/lumio-dupes/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE)
 
 Find duplicate files without risking your data. One small program, no install, no network, no dependencies. Windows, macOS and Linux. Free and open source (MIT).
 

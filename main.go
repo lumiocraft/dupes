@@ -13,7 +13,7 @@ import (
 	"github.com/lumiocraft/lumio-dupes/internal/dupes"
 )
 
-var version = "1.0.0"
+var version = "1.0.1"
 
 type list []string
 

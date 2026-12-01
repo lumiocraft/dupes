@@ -15,7 +15,7 @@ lumio-dupes ~/Downloads ~/Pictures
 
 ## Real output
 
-Scan, preview and move, run on a sample folder with three sets of duplicates and one same-size file that is not a duplicate (it is correctly left alone):
+Scan, preview and move, run on a sample folder with three sets of duplicates and one same-size file that is not a duplicate (it is correctly left alone). The text is the tool's real output, set in a styled page for the picture:
 
 ![Scan and dry run](assets/scan.png)
 

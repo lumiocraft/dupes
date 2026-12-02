@@ -1,4 +1,4 @@
-// Lumio Dupes: find duplicate files safely. Report only by default; never deletes.
+// Dupes: find duplicate files safely. Report only by default; never deletes.
 package main
 
 import (
@@ -10,7 +10,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/lumiocraft/lumio-dupes/internal/dupes"
+	"github.com/lumiocraft/dupes/internal/dupes"
 )
 
 var version = "1.0.1"
@@ -47,7 +47,7 @@ func main() {
 	flag.Var(&excl, "exclude", "glob matched against file or folder names (repeatable), e.g. --exclude '*.tmp'")
 	flag.Parse()
 	if *ver {
-		fmt.Println("Lumio Dupes", version)
+		fmt.Println("Dupes", version)
 		return
 	}
 	roots := flag.Args()
@@ -56,7 +56,7 @@ func main() {
 	}
 	groups, skipped, err := dupes.Scan(roots, dupes.Options{MinSize: *minSize, SkipHidden: *hidden, Exclude: excl})
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "lumio-dupes:", err)
+		fmt.Fprintln(os.Stderr, "dupes:", err)
 		os.Exit(1)
 	}
 	switch *format {
@@ -92,7 +92,7 @@ func move(groups []dupes.Group, dest string, dry bool) int {
 	code := 0
 	if !dry {
 		if err := os.MkdirAll(dest, 0o755); err != nil {
-			fmt.Fprintln(os.Stderr, "lumio-dupes:", err)
+			fmt.Fprintln(os.Stderr, "dupes:", err)
 			return 1
 		}
 	}

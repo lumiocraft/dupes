@@ -1,11 +1,11 @@
-# Lumio Dupes
+# Dupes
 
-[![CI](https://github.com/lumiocraft/lumio-dupes/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-dupes/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-dupes?color=555555)](https://github.com/lumiocraft/lumio-dupes/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE)
+[![CI](https://github.com/lumiocraft/dupes/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/dupes/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/dupes?color=555555)](https://github.com/lumiocraft/dupes/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE)
 
 Find duplicate files without risking your data. One small program, no install, no network, no dependencies. Windows, macOS and Linux. Free and open source (MIT).
 
 ```
-lumio-dupes ~/Downloads ~/Pictures
+dupes ~/Downloads ~/Pictures
 #1  4.2 MB each, 3 copies
     /home/me/Downloads/trip.jpg
     /home/me/Pictures/trip (1).jpg
@@ -23,7 +23,7 @@ Scan, preview and move, run on a sample folder with three sets of duplicates and
 
 ## Why this exists
 
-Popular duplicate finders (fdupes, czkawka, dupeGuru) are loved because they are fast and exact, and criticised when they are risky or heavy to set up. Lumio Dupes keeps the useful core and makes the safe path the default:
+Popular duplicate finders (fdupes, czkawka, dupeGuru) are loved because they are fast and exact, and criticised when they are risky or heavy to set up. Dupes keeps the useful core and makes the safe path the default:
 
 - **Report only by default.** Nothing is changed unless you pass `--move-to`.
 - **No delete.** `--move-to DIR` moves extra copies into a folder you can review, after a byte-for-byte re-check, and never overwrites. The copy that stays is the first path in plain alphabetical (byte) order, so you can predict it, and `--dry-run` shows it.
@@ -34,7 +34,7 @@ Popular duplicate finders (fdupes, czkawka, dupeGuru) are loved because they are
 ## Use it
 
 ```
-lumio-dupes [flags] [folder ...]       # default: current folder
+dupes [flags] [folder ...]       # default: current folder
   --min-size N        ignore files smaller than N bytes
   --skip-hidden       skip dot files and folders
   --exclude GLOB      skip matching names, repeatable (e.g. --exclude '*.tmp')

@@ -20,7 +20,7 @@ jobs:
             D=dist/$O-$A; mkdir -p $D
             GOOS=$O GOARCH=$A CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.version=$V" -o $D/dupes$E .
             cp LICENSE NOTICE.md README.md $D/
-            (cd $D && zip -q ../LumioDupes-$V-$O-$A.zip dupes$E LICENSE NOTICE.md README.md)
+            (cd $D && zip -q ../Dupes-$V-$O-$A.zip dupes$E LICENSE NOTICE.md README.md)
           done
           (cd dist && sha256sum *.zip > SHA256SUMS.txt)
       - uses: softprops/action-gh-release@v2

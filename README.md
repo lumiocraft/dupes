@@ -34,7 +34,7 @@ Scan, preview and move, run on a sample folder with two sets of duplicates and o
 Popular duplicate finders (fdupes, czkawka, dupeGuru) are loved because they are fast and exact, and criticised when they are risky or heavy to set up. Dupes keeps the useful core and makes the safe path the default:
 
 - **Report only by default.** Nothing is changed unless you pass `--move-to`.
-- **No delete.** `--move-to DIR` moves extra copies into a folder you can review, after a byte-for-byte re-check, and never overwrites. The copy that stays is the one with the shortest file name (so `trip.jpg` stays and `trip (1).jpg` moves), then the oldest modification time, then the first path in byte order. `--dry-run` shows what would move.
+- **No delete.** `--move-to DIR` moves extra copies into a folder you can review, after a byte-for-byte re-check, and never overwrites. The copy that stays is the one with the shortest file name (so `trip.jpg` stays and `trip (1).jpg` moves), then the oldest modification time, then the first path in byte order.
 - **`--dry-run`** shows what would move.
 - **Exact.** Files are matched by size, then a hash of the first 64 KiB, then a full SHA-256, so same-size files that differ are never grouped.
 - **Symlinks are never followed;** unreadable files are listed as skipped, not hidden.

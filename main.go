@@ -67,6 +67,12 @@ func main() {
 	}
 	switch *format {
 	case "json":
+		if groups == nil {
+			groups = []dupes.Group{}
+		}
+		if skipped == nil {
+			skipped = []string{}
+		}
 		e := json.NewEncoder(os.Stdout)
 		e.SetIndent("", "  ")
 		_ = e.Encode(map[string]any{"groups": groups, "wasted_bytes": dupes.Waste(groups), "skipped": skipped})

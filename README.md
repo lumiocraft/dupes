@@ -77,3 +77,7 @@ sha256sum -c SHA256SUMS.txt --ignore-missing
 # Windows PowerShell
 Get-FileHash .\<zip-name>.zip -Algorithm SHA256
 ```
+
+---
+
+Made by Lumiocraft - https://github.com/lumiocraft

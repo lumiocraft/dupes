@@ -100,10 +100,10 @@ func TestKeepsShortestNameThenOldest(t *testing.T) {
 	if err != nil || len(g) != 1 || len(g[0].Files) != 3 {
 		t.Fatal(err, g)
 	}
-	if g[0].Files[0] != d+"/c/trip.jpg" {
+	if g[0].Files[0] != filepath.Join(d, "c", "trip.jpg") {
 		t.Fatalf("keeper should be the oldest short name, got %v", g[0].Files)
 	}
-	if g[0].Files[2] != d+"/a/trip (1).jpg" {
+	if g[0].Files[2] != filepath.Join(d, "a", "trip (1).jpg") {
 		t.Fatalf("the (1) copy should come last, got %v", g[0].Files)
 	}
 }

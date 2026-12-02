@@ -24,6 +24,7 @@ type Options struct {
 	MinSize    int64    // ignore files smaller than this
 	SkipHidden bool     // skip dot files and folders
 	Exclude    []string // glob patterns matched against the base name
+	SkipDir    string   // folder never scanned, for example the --move-to review folder
 }
 
 // Scan walks roots and returns groups of identical files, biggest waste first.
@@ -31,6 +32,10 @@ type Options struct {
 func Scan(roots []string, o Options) (groups []Group, skipped []string, err error) {
 	bySize := map[int64][]string{}
 	seen := map[string]bool{}
+	skipDir := ""
+	if o.SkipDir != "" {
+		skipDir, _ = filepath.Abs(o.SkipDir)
+	}
 	for _, root := range roots {
 		root, err = filepath.Abs(root)
 		if err != nil {
@@ -40,6 +45,9 @@ func Scan(roots []string, o Options) (groups []Group, skipped []string, err erro
 			if e != nil {
 				skipped = append(skipped, p)
 				return nil
+			}
+			if skipDir != "" && d.IsDir() && p == skipDir {
+				return fs.SkipDir
 			}
 			name := d.Name()
 			if p != root && o.SkipHidden && len(name) > 1 && name[0] == '.' {
@@ -106,7 +114,7 @@ func Scan(roots []string, o Options) (groups []Group, skipped []string, err erro
 				if len(fs) < 2 {
 					continue
 				}
-				sort.Strings(fs)
+				sortKeepFirst(fs)
 				groups = append(groups, Group{Size: size, Hash: h, Files: fs})
 			}
 		}
@@ -121,6 +129,28 @@ func Scan(roots []string, o Options) (groups []Group, skipped []string, err erro
 	})
 	sort.Strings(skipped)
 	return groups, skipped, nil
+}
+
+// sortKeepFirst orders a group so the file that stays comes first: the shortest
+// file name (so "trip.jpg" beats "trip (1).jpg"), then the oldest modification
+// time, then the path in byte order so the result is always predictable.
+func sortKeepFirst(fs []string) {
+	mt := map[string]int64{}
+	for _, f := range fs {
+		if st, err := os.Stat(f); err == nil {
+			mt[f] = st.ModTime().UnixNano()
+		}
+	}
+	sort.Slice(fs, func(i, j int) bool {
+		bi, bj := len(filepath.Base(fs[i])), len(filepath.Base(fs[j]))
+		if bi != bj {
+			return bi < bj
+		}
+		if mt[fs[i]] != mt[fs[j]] {
+			return mt[fs[i]] < mt[fs[j]]
+		}
+		return fs[i] < fs[j]
+	})
 }
 
 func hashFile(p string, limit int64) (string, error) {

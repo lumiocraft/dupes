@@ -15,18 +15,26 @@ dupes ~/Downloads ~/Pictures
 
 ## Real output
 
-Scan, preview and move, run on a sample folder with three sets of duplicates and one same-size file that is not a duplicate (it is correctly left alone). The text is the tool's real output, set in a styled page for the picture:
+Scan, preview and move, run on a sample folder with two sets of duplicates and one same-size file that is not a duplicate (it is correctly left alone). The text is the tool's real output, set in a styled page for the picture:
 
-![Scan and dry run](assets/scan.png)
+**1. Input.** A sample folder with two sets of copies and one decoy: same size as another file, one byte different.
 
-![Move to a review folder](assets/move.png)
+![Input: the sample folder](assets/1-input.png)
+
+**2. Run.** Scan, then preview a move.
+
+![Run: scan and dry run](assets/2-run.png)
+
+**3. Result.** Extra copies moved into `review/`, nothing deleted, the decoy untouched.
+
+![Result: files after the move](assets/3-result.png)
 
 ## Why this exists
 
 Popular duplicate finders (fdupes, czkawka, dupeGuru) are loved because they are fast and exact, and criticised when they are risky or heavy to set up. Dupes keeps the useful core and makes the safe path the default:
 
 - **Report only by default.** Nothing is changed unless you pass `--move-to`.
-- **No delete.** `--move-to DIR` moves extra copies into a folder you can review, after a byte-for-byte re-check, and never overwrites. The copy that stays is the first path in plain alphabetical (byte) order, so you can predict it, and `--dry-run` shows it.
+- **No delete.** `--move-to DIR` moves extra copies into a folder you can review, after a byte-for-byte re-check, and never overwrites. The copy that stays is the one with the shortest file name (so `trip.jpg` stays and `trip (1).jpg` moves), then the oldest modification time, then the first path in byte order. `--dry-run` shows what would move.
 - **`--dry-run`** shows what would move.
 - **Exact.** Files are matched by size, then a hash of the first 64 KiB, then a full SHA-256, so same-size files that differ are never grouped.
 - **Symlinks are never followed;** unreadable files are listed as skipped, not hidden.
@@ -47,7 +55,7 @@ dupes [flags] [folder ...]       # default: current folder
 ## Honest limits
 
 - It finds identical files, not similar images or songs.
-- Put the review folder (`--move-to DIR`) outside the folders you scan. Inside, the next scan sees the moved files as duplicates again, and a moved copy can sort ahead of the original and become the one that stays.
+- The `--move-to` folder is skipped during the scan it belongs to. A later plain scan of the parent folder still sees the moved files, so keep the review folder outside the folders you scan if you want clean results.
 - `--move-to` uses a rename, so DIR must be on the same drive; otherwise that file is skipped with a message.
 - Tested by unit tests on Linux, Windows and macOS CI (same-size-different files, same-head-different-tail, empty files, hidden, exclude, symlink, byte re-check). Not tested on network drives or with millions of files.
 

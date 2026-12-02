@@ -54,7 +54,13 @@ func main() {
 	if len(roots) == 0 {
 		roots = []string{"."}
 	}
-	groups, skipped, err := dupes.Scan(roots, dupes.Options{MinSize: *minSize, SkipHidden: *hidden, Exclude: excl})
+	for _, r := range roots {
+		if st, err := os.Stat(r); err != nil || !st.IsDir() {
+			fmt.Fprintf(os.Stderr, "dupes: %s is not a folder that exists\n", r)
+			os.Exit(2)
+		}
+	}
+	groups, skipped, err := dupes.Scan(roots, dupes.Options{MinSize: *minSize, SkipHidden: *hidden, Exclude: excl, SkipDir: *moveTo})
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "dupes:", err)
 		os.Exit(1)

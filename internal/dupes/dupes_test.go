@@ -5,6 +5,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 )
 
 func w(t *testing.T, p, s string) {
@@ -69,5 +70,40 @@ func TestSame(t *testing.T) {
 	}
 	if ok, _ := Same(d+"/a", d+"/c"); ok {
 		t.Fatal("a,c differ")
+	}
+}
+
+func TestSkipDirIsNotScanned(t *testing.T) {
+	d := t.TempDir()
+	w(t, d+"/a.txt", "same bytes")
+	w(t, d+"/b.txt", "same bytes")
+	w(t, d+"/review/g001-1-b.txt", "same bytes")
+	g, _, err := Scan([]string{d}, Options{SkipDir: d + "/review"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(g) != 1 || len(g[0].Files) != 2 {
+		t.Fatalf("want one group of 2 files, got %+v", g)
+	}
+}
+
+func TestKeepsShortestNameThenOldest(t *testing.T) {
+	d := t.TempDir()
+	w(t, d+"/a/trip (1).jpg", "same bytes here")
+	w(t, d+"/b/trip.jpg", "same bytes here")
+	w(t, d+"/c/trip.jpg", "same bytes here")
+	old := time.Now().Add(-48 * time.Hour)
+	if err := os.Chtimes(d+"/c/trip.jpg", old, old); err != nil {
+		t.Fatal(err)
+	}
+	g, _, err := Scan([]string{d}, Options{})
+	if err != nil || len(g) != 1 || len(g[0].Files) != 3 {
+		t.Fatal(err, g)
+	}
+	if g[0].Files[0] != d+"/c/trip.jpg" {
+		t.Fatalf("keeper should be the oldest short name, got %v", g[0].Files)
+	}
+	if g[0].Files[2] != d+"/a/trip (1).jpg" {
+		t.Fatalf("the (1) copy should come last, got %v", g[0].Files)
 	}
 }

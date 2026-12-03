@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 - 2026-12-03
+
+Release re-cut so the download file names match the product name. No code change from the previous version.
+
 ## 1.0.1 - 2026-12-01
 
 Docs and images only. The program logic is unchanged; only the version string in main.go moves to 1.0.1.
